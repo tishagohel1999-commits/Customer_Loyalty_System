@@ -1,0 +1,63 @@
+:root {
+    color-scheme: light;
+    --ink: #17243b;
+    --muted: #64748b;
+    --paper: #f3f6fa;
+    --blue: #2563eb;
+    --border: #dce4ef;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--blue); }
+.topbar { min-height: 68px; padding: 0 max(calc((100vw - 1120px) / 2), 24px); background: #fff; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.brand { color: var(--ink); font-size: 1.25rem; font-weight: 800; text-decoration: none; }
+nav { display: flex; align-items: center; gap: 20px; }
+nav a { text-decoration: none; font-weight: 600; }
+.inline-form { display: inline; }
+.nav-button { border: 0; padding: 0; background: transparent; color: var(--blue); font: inherit; font-weight: 600; cursor: pointer; }
+.container { width: min(1120px, calc(100% - 32px)); margin: 38px auto 64px; min-height: 68vh; }
+h1 { margin: 0 0 20px; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.15; }
+h2 { margin: 0 0 16px; font-size: 1.2rem; }
+p { color: var(--muted); }
+.hero { background: linear-gradient(130deg, #10213d, #234f9c); color: white; padding: clamp(32px, 8vw, 88px); border-radius: 20px; }
+.hero h1 { max-width: 700px; font-size: clamp(2.2rem, 6vw, 4rem); }
+.hero p { max-width: 620px; color: #dbeafe; font-size: 1.1rem; }
+.eyebrow { font-size: .78rem; font-weight: 800; letter-spacing: .14em; }
+.actions { display: flex; gap: 12px; margin-top: 28px; }
+.button, button { display: inline-block; border: 0; border-radius: 8px; padding: 11px 16px; background: var(--blue); color: white; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.hero .button { background: white; color: #173d79; }
+.hero .button.secondary { background: transparent; color: white; border: 1px solid #9db9ed; }
+button:disabled { opacity: .48; cursor: not-allowed; }
+.panel { margin: 20px 0; padding: 24px; background: white; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 4px 16px #17243b08; }
+.narrow { max-width: 500px; margin: 0 auto; }
+.stack { display: grid; gap: 14px; }
+label { display: grid; gap: 5px; font-size: .92rem; font-weight: 650; }
+input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 7px; background: white; color: var(--ink); font: inherit; }
+input:focus, textarea:focus, select:focus { outline: 3px solid #bfdbfe; border-color: var(--blue); }
+.notice { margin: 0 0 20px; padding: 12px 16px; border-radius: 8px; }
+.notice.success { background: #dcfce7; color: #166534; }
+.notice.error { background: #fee2e2; color: #991b1b; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.stat, .balance-card { display: grid; gap: 4px; padding: 20px; background: #e8f0ff; border-radius: 10px; }
+.stat strong { font-size: 1.7rem; }
+.stat span, .balance-card span { color: var(--muted); }
+.balance-card { width: fit-content; min-width: 230px; margin: 20px 0; }
+.balance-card strong { color: #17439a; font-size: 2rem; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.reward-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--border); }
+.reward-row p { margin: 3px 0; }
+.reward-row small { color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { color: var(--muted); font-size: .85rem; }
+.code-list { padding: 14px; overflow-x: auto; background: #f1f5f9; border-radius: 8px; }
+.setup-link { text-align: center; margin-top: 20px; }
+footer { padding: 20px; text-align: center; color: var(--muted); border-top: 1px solid var(--border); }
+@media (max-width: 700px) {
+    .topbar { padding: 12px 16px; align-items: flex-start; }
+    nav { gap: 10px; flex-wrap: wrap; justify-content: flex-end; font-size: .9rem; }
+    .grid, .stats { grid-template-columns: 1fr; }
+    .container { margin-top: 24px; }
+    .panel { padding: 18px; }
+}
